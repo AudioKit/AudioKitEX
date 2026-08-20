@@ -1,0 +1,517 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 100;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B11000000000000000000001 /* AtomicDataPtr.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000001 /* AtomicDataPtr.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000002 /* BufferedAudioBus.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000002 /* BufferedAudioBus.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000003 /* CAudioKit.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000003 /* CAudioKit.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000004 /* CAudioKitEX.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000004 /* CAudioKitEX.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000005 /* DSPBase.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000005 /* DSPBase.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000006 /* DebugDSP.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000006 /* DebugDSP.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000007 /* ExceptionCatcher.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000007 /* ExceptionCatcher.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000008 /* Interop.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000008 /* Interop.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000009 /* ParameterAutomation.h in Headers */ = {isa = PBXBuildFile; fileRef = B12000000000000000000009 /* ParameterAutomation.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B1100000000000000000000A /* ParameterRamper.h in Headers */ = {isa = PBXBuildFile; fileRef = B1200000000000000000000A /* ParameterRamper.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B1100000000000000000000B /* RenderMeasurer.h in Headers */ = {isa = PBXBuildFile; fileRef = B1200000000000000000000B /* RenderMeasurer.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B1100000000000000000000C /* SequencerEngine.h in Headers */ = {isa = PBXBuildFile; fileRef = B1200000000000000000000C /* SequencerEngine.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B11000000000000000000020 /* CAudioKitEX.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B12000000000000000000021 /* CAudioKitEX.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B13000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B1B000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B1A000000000000000000002;
+			remoteInfo = CAudioKitEX;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B12000000000000000000001 /* AtomicDataPtr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/AtomicDataPtr.h; sourceTree = "<group>"; };
+		B12000000000000000000002 /* BufferedAudioBus.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/BufferedAudioBus.h; sourceTree = "<group>"; };
+		B12000000000000000000003 /* CAudioKit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/CAudioKit.h; sourceTree = "<group>"; };
+		B12000000000000000000004 /* CAudioKitEX.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Support/CAudioKitEX.h; sourceTree = "<group>"; };
+		B12000000000000000000005 /* DSPBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/DSPBase.h; sourceTree = "<group>"; };
+		B12000000000000000000006 /* DebugDSP.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/DebugDSP.h; sourceTree = "<group>"; };
+		B12000000000000000000007 /* ExceptionCatcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/ExceptionCatcher.h; sourceTree = "<group>"; };
+		B12000000000000000000008 /* Interop.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/Interop.h; sourceTree = "<group>"; };
+		B12000000000000000000009 /* ParameterAutomation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/ParameterAutomation.h; sourceTree = "<group>"; };
+		B1200000000000000000000A /* ParameterRamper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/ParameterRamper.h; sourceTree = "<group>"; };
+		B1200000000000000000000B /* RenderMeasurer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/RenderMeasurer.h; sourceTree = "<group>"; };
+		B1200000000000000000000C /* SequencerEngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ../Sources/CAudioKitEX/include/SequencerEngine.h; sourceTree = "<group>"; };
+		B12000000000000000000020 /* AudioKitEX.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = AudioKitEX.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B12000000000000000000021 /* CAudioKitEX.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CAudioKitEX.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		B13500000000000000000001 /* Public header exceptions */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				include/AtomicDataPtr.h,
+				include/BufferedAudioBus.h,
+				include/CAudioKit.h,
+				include/DSPBase.h,
+				include/DebugDSP.h,
+				include/ExceptionCatcher.h,
+				include/Interop.h,
+				include/ParameterAutomation.h,
+				include/ParameterRamper.h,
+				include/RenderMeasurer.h,
+				include/SequencerEngine.h,
+			);
+			target = B1A000000000000000000002 /* CAudioKitEX */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B14000000000000000000001 /* Sources/AudioKitEX */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ../Sources/AudioKitEX;
+			sourceTree = "<group>";
+		};
+		B14000000000000000000002 /* Sources/CAudioKitEX */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B13500000000000000000001 /* Public header exceptions */,
+			);
+			path = ../Sources/CAudioKitEX;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B15000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B11000000000000000000020 /* CAudioKitEX.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B15000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B16000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				B14000000000000000000001 /* Sources/AudioKitEX */,
+				B14000000000000000000002 /* Sources/CAudioKitEX */,
+				B16000000000000000000002 /* Public Headers */,
+				B16000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B16000000000000000000002 /* Public Headers */ = {
+			isa = PBXGroup;
+			children = (
+				B12000000000000000000001 /* AtomicDataPtr.h */,
+				B12000000000000000000002 /* BufferedAudioBus.h */,
+				B12000000000000000000003 /* CAudioKit.h */,
+				B12000000000000000000004 /* CAudioKitEX.h */,
+				B12000000000000000000005 /* DSPBase.h */,
+				B12000000000000000000006 /* DebugDSP.h */,
+				B12000000000000000000007 /* ExceptionCatcher.h */,
+				B12000000000000000000008 /* Interop.h */,
+				B12000000000000000000009 /* ParameterAutomation.h */,
+				B1200000000000000000000A /* ParameterRamper.h */,
+				B1200000000000000000000B /* RenderMeasurer.h */,
+				B1200000000000000000000C /* SequencerEngine.h */,
+			);
+			name = "Public Headers";
+			sourceTree = "<group>";
+		};
+		B16000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B12000000000000000000020 /* AudioKitEX.framework */,
+				B12000000000000000000021 /* CAudioKitEX.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		B17000000000000000000001 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B11000000000000000000001 /* AtomicDataPtr.h in Headers */,
+				B11000000000000000000002 /* BufferedAudioBus.h in Headers */,
+				B11000000000000000000003 /* CAudioKit.h in Headers */,
+				B11000000000000000000004 /* CAudioKitEX.h in Headers */,
+				B11000000000000000000005 /* DSPBase.h in Headers */,
+				B11000000000000000000006 /* DebugDSP.h in Headers */,
+				B11000000000000000000007 /* ExceptionCatcher.h in Headers */,
+				B11000000000000000000008 /* Interop.h in Headers */,
+				B11000000000000000000009 /* ParameterAutomation.h in Headers */,
+				B1100000000000000000000A /* ParameterRamper.h in Headers */,
+				B1100000000000000000000B /* RenderMeasurer.h in Headers */,
+				B1100000000000000000000C /* SequencerEngine.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		B1A000000000000000000001 /* AudioKitEX */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1D000000000000000000002 /* Build configuration list for PBXNativeTarget "AudioKitEX" */;
+			buildPhases = (
+				B18000000000000000000001 /* Sources */,
+				B15000000000000000000001 /* Frameworks */,
+				B19000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B1E000000000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B14000000000000000000001 /* Sources/AudioKitEX */,
+			);
+			name = AudioKitEX;
+			productName = AudioKitEX;
+			productReference = B12000000000000000000020 /* AudioKitEX.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		B1A000000000000000000002 /* CAudioKitEX */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1D000000000000000000003 /* Build configuration list for PBXNativeTarget "CAudioKitEX" */;
+			buildPhases = (
+				B18000000000000000000002 /* Sources */,
+				B15000000000000000000002 /* Frameworks */,
+				B17000000000000000000001 /* Headers */,
+				B19000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B14000000000000000000002 /* Sources/CAudioKitEX */,
+			);
+			name = CAudioKitEX;
+			productName = CAudioKitEX;
+			productReference = B12000000000000000000021 /* CAudioKitEX.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B1B000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					B1A000000000000000000001 = { CreatedOnToolsVersion = 26.6; };
+					B1A000000000000000000002 = { CreatedOnToolsVersion = 26.6; };
+				};
+			};
+			buildConfigurationList = B1D000000000000000000001 /* Build configuration list for PBXProject "AudioKitEXFramework" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B16000000000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = B16000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B1A000000000000000000001 /* AudioKitEX */,
+				B1A000000000000000000002 /* CAudioKitEX */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B19000000000000000000001 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		B19000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B18000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		B18000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B1E000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B1A000000000000000000002 /* CAudioKitEX */;
+			targetProxy = B13000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B1C000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B1C000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B1C000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(AUDIOKIT_FRAMEWORK_SEARCH_PATH)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = mh_dylib;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 5.7.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					AudioKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.audiokit.AudioKitEX;
+				PRODUCT_MODULE_NAME = AudioKitEX;
+				PRODUCT_NAME = AudioKitEX;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B1C000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(AUDIOKIT_FRAMEWORK_SEARCH_PATH)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = mh_dylib;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 5.7.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					AudioKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.audiokit.AudioKitEX;
+				PRODUCT_MODULE_NAME = AudioKitEX;
+				PRODUCT_NAME = AudioKitEX;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERIFY_EMITTED_MODULE_INTERFACE = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B1C000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Sources/CAudioKitEX",
+					"$(SRCROOT)/../Sources/CAudioKitEX/include",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = mh_dylib;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 5.7.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					AudioToolbox,
+					"-framework",
+					AVFoundation,
+					"-framework",
+					CoreAudioKit,
+					"-framework",
+					Foundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.audiokit.CAudioKitEX;
+				PRODUCT_MODULE_NAME = CAudioKitEX;
+				PRODUCT_NAME = CAudioKitEX;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B1C000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Sources/CAudioKitEX",
+					"$(SRCROOT)/../Sources/CAudioKitEX/include",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = mh_dylib;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 5.7.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					AudioToolbox,
+					"-framework",
+					AVFoundation,
+					"-framework",
+					CoreAudioKit,
+					"-framework",
+					Foundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.audiokit.CAudioKitEX;
+				PRODUCT_MODULE_NAME = CAudioKitEX;
+				PRODUCT_NAME = CAudioKitEX;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B1D000000000000000000001 /* Project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1C000000000000000000001 /* Debug */,
+				B1C000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1D000000000000000000002 /* AudioKitEX */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1C000000000000000000003 /* Debug */,
+				B1C000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1D000000000000000000003 /* CAudioKitEX */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1C000000000000000000005 /* Debug */,
+				B1C000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B1B000000000000000000001 /* Project object */;
+}
