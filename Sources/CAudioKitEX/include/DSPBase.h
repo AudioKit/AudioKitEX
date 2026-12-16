@@ -91,6 +91,10 @@ protected:
     double sampleRate;
     AUAudioFrameCount maximumFramesToRender = 0;
 
+    /// Input frames actually pulled in the current render cycle.
+    /// May be less than framesToPull() returned: pulls are capped at maximumFramesToRender.
+    AUAudioFrameCount pulledFrameCount = 0;
+
     bool isInitialized = false;
 
     // current time in samples
@@ -120,6 +124,12 @@ protected:
     void zeroOutput(AUAudioFrameCount frames, AUAudioFrameCount bufferOffset);
 
     void cloneFirstChannel(FrameRange range);
+
+    /// Pulls frameCount frames into inputBufferLists[busIndex], zero-filling it if the pull fails.
+    void pullInput(AURenderPullInputBlock __unsafe_unretained pullInputBlock,
+                   const AudioTimeStamp *timestamp,
+                   AUAudioFrameCount frameCount,
+                   size_t busIndex);
 
 public:
     

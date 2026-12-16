@@ -88,6 +88,22 @@ void DSPBase::setBuffer(AudioBufferList* buffer, size_t busIndex)
     internalBufferLists[busIndex] = buffer;
 }
 
+void DSPBase::pullInput(AURenderPullInputBlock __unsafe_unretained pullInputBlock,
+                        const AudioTimeStamp *timestamp,
+                        AUAudioFrameCount frameCount,
+                        size_t busIndex)
+{
+    AudioBufferList *bufferList = inputBufferLists[busIndex];
+    AudioUnitRenderActionFlags inputFlags = 0;
+    if (pullInputBlock(&inputFlags, timestamp, frameCount, busIndex, bufferList) == noErr) return;
+
+    for (UInt32 ch = 0; ch < bufferList->mNumberBuffers; ch++) {
+        if (bufferList->mBuffers[ch].mData) {
+            memset(bufferList->mBuffers[ch].mData, 0, frameCount * sizeof(float));
+        }
+    }
+}
+
 AUInternalRenderBlock DSPBase::internalRenderBlock()
 {
     return ^AUAudioUnitStatus(
@@ -106,14 +122,19 @@ AUInternalRenderBlock DSPBase::internalRenderBlock()
 
         assert( !(bCanProcessInPlace && (inputFrameCount != frameCount)) && "Can't process in place when inputFrameCount differs from frameCount" );
 
+        pulledFrameCount = 0;
+
         if (pullInputBlock) {
             if (bCanProcessInPlace && (inputBufferLists.size() == 1)) {
                 // pull input directly to output buffer
                 inputBufferLists[0] = outputData;
-                AudioUnitRenderActionFlags inputFlags = 0;
-                pullInputBlock(&inputFlags, timestamp, frameCount, 0, inputBufferLists[0]);
+                pullInput(pullInputBlock, timestamp, frameCount, 0);
+                pulledFrameCount = frameCount;
             }
             else {
+                // internal buffers hold at most maximumFramesToRender frames
+                inputFrameCount = std::min(inputFrameCount, maximumFramesToRender);
+
                 // pull input to internal buffer
                 for (size_t i = 0; i < inputBufferLists.size(); i++) {
                     inputBufferLists[i] = internalBufferLists[i];
@@ -123,9 +144,9 @@ AUInternalRenderBlock DSPBase::internalRenderBlock()
                         inputBufferLists[i]->mBuffers[ch].mDataByteSize = byteSize;
                     }
                     
-                    AudioUnitRenderActionFlags inputFlags = 0;
-                    pullInputBlock(&inputFlags, timestamp, inputFrameCount, i, inputBufferLists[i]);
+                    pullInput(pullInputBlock, timestamp, inputFrameCount, i);
                 }
+                pulledFrameCount = inputFrameCount;
             }
         }
         

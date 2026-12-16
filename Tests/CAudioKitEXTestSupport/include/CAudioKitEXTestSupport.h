@@ -1,0 +1,13 @@
+// Copyright AudioKit. All Rights Reserved. Revision History at http://github.com/AudioKit/AudioKit/
+
+#pragma once
+
+#include <CoreFoundation/CoreFoundation.h>
+
+CF_EXTERN_C_BEGIN
+
+/// Component subtype of a DSP that pulls twice as many input frames as it renders.
+/// Outputs pulledFrameCount on channel 0 and its first input channel on channel 1.
+extern const char *const akFramesToPullTestDSPCode;
+
+CF_EXTERN_C_END
