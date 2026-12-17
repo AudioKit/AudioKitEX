@@ -47,7 +47,7 @@ open class AudioKitAU: AUAudioUnit {
     override public func deallocateRenderResources() {
         let allocated = renderResourcesAllocated
         super.deallocateRenderResources()
-        guard allocated else { return }
+        guard allocated, let dsp else { return }
         deallocateRenderResourcesDSP(dsp)
         internalBuffers = []
     }
@@ -149,7 +149,10 @@ open class AudioKitAU: AUAudioUnit {
     }
     
     deinit {
+        guard let dsp else { return }
+        if renderResourcesAllocated { deallocateRenderResourcesDSP(dsp) }
         deleteDSP(dsp)
+        self.dsp = nil
     }
     
     // MARK: AudioKit
