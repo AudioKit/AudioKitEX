@@ -11,7 +11,10 @@ let package = Package(
     targets: [
         .target(name: "AudioKitEX", dependencies: ["AudioKit", "CAudioKitEX"]),
         .target(name: "CAudioKitEX", cxxSettings: [.headerSearchPath(".")]),
-        .testTarget(name: "AudioKitEXTests", dependencies: ["AudioKitEX"], resources: [.copy("TestResources/")])
+        .target(name: "CAudioKitEXTestSupport", dependencies: ["CAudioKitEX"], path: "Tests/CAudioKitEXTestSupport"),
+        .testTarget(name: "AudioKitEXTests",
+                    dependencies: ["AudioKitEX", "CAudioKitEXTestSupport"],
+                    resources: [.copy("TestResources/")])
     ],
     cxxLanguageStandard: .cxx14
 )
