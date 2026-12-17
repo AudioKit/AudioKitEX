@@ -7,7 +7,10 @@
 CF_EXTERN_C_BEGIN
 
 /// Component subtype of a DSP that pulls twice as many input frames as it renders.
-/// Outputs pulledFrameCount on channel 0 and its first input channel on channel 1.
+/// Outputs pulledFrameCount on channel 0 and the peak across all input samples on channel 1.
 extern const char *const akFramesToPullTestDSPCode;
+
+extern const char *const akShortPullTestDSPCode;
+extern const char *const akNoInputTestDSPCode;
 
 CF_EXTERN_C_END

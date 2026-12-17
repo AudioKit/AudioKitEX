@@ -83,7 +83,7 @@ struct DSPBase {
 
 private:
 
-    std::vector<AudioBufferList*> internalBufferLists;
+    std::vector<std::vector<AudioBuffer>> allocatedInputBuffers;
     
 protected:
 
@@ -91,8 +91,8 @@ protected:
     double sampleRate;
     AUAudioFrameCount maximumFramesToRender = 0;
 
-    /// Input frames actually pulled in the current render cycle.
-    /// May be less than framesToPull() returned: pulls are capped at maximumFramesToRender.
+    /// Usable frames per input bus for this render cycle, including silence on pull failure.
+    /// Capped at maximumFramesToRender and zero when no pull ran.
     AUAudioFrameCount pulledFrameCount = 0;
 
     bool isInitialized = false;
@@ -125,7 +125,7 @@ protected:
 
     void cloneFirstChannel(FrameRange range);
 
-    /// Pulls frameCount frames into inputBufferLists[busIndex], zero-filling it if the pull fails.
+    /// Pulls into the selected bus, restoring writable storage before substituting silence on error.
     void pullInput(AURenderPullInputBlock __unsafe_unretained pullInputBlock,
                    const AudioTimeStamp *timestamp,
                    AUAudioFrameCount frameCount,

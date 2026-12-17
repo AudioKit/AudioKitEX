@@ -25,17 +25,14 @@ open class AudioKitAU: AUAudioUnit {
     override public func allocateRenderResources() throws {
         try super.allocateRenderResources()
         
-        if let inputFormat = inputBusArray.first?.format {
-            
-            // we don't need to allocate a buffer if we can process in place
-            if !canProcessInPlace || inputBusArray.count > 1 {
-                for i in inputBusArray.indices {
-                    if let buffer = AVAudioPCMBuffer(pcmFormat: inputFormat, frameCapacity: maximumFramesToRender) {
-                        setBufferDSP(dsp, buffer.mutableAudioBufferList, i)
-                        internalBuffers.append(buffer)
-                    }
-                }
+        for (index, bus) in inputBusArray.enumerated() {
+            guard let buffer = AVAudioPCMBuffer(pcmFormat: bus.format, frameCapacity: maximumFramesToRender) else {
+                super.deallocateRenderResources()
+                internalBuffers = []
+                throw NSError(domain: NSOSStatusErrorDomain, code: Int(kAudioUnitErr_FailedInitialization))
             }
+            setBufferDSP(dsp, buffer.mutableAudioBufferList, index)
+            internalBuffers.append(buffer)
         }
         
         if let outputFormat = outputBusArray.first?.format {
