@@ -7,6 +7,7 @@
 const char *const akFramesToPullTestDSPCode = "ftpl";
 const char *const akShortPullTestDSPCode = "shpl";
 const char *const akNoInputTestDSPCode = "nopl";
+const char *const akInPlaceMixerTestDSPCode = "ipmx";
 
 struct FramesToPullTestDSP : DSPBase {
     FramesToPullTestDSP(int buses = 1) : DSPBase(buses, false) {}
@@ -41,6 +42,19 @@ struct NoInputTestDSP : FramesToPullTestDSP {
     NoInputTestDSP() : FramesToPullTestDSP(0) {}
 };
 
+struct InPlaceMixerTestDSP : DSPBase {
+    InPlaceMixerTestDSP() : DSPBase(2, true) {}
+
+    void process(FrameRange range) override {
+        for (auto i : range) {
+            for (int channel = 0; channel < channelCount; ++channel) {
+                outputSample(channel, i) = inputSample(channel, i) + input2Sample(channel, i);
+            }
+        }
+    }
+};
+
 AK_REGISTER_DSP(FramesToPullTestDSP, akFramesToPullTestDSPCode)
 AK_REGISTER_DSP(ShortPullTestDSP, akShortPullTestDSPCode)
 AK_REGISTER_DSP(NoInputTestDSP, akNoInputTestDSPCode)
+AK_REGISTER_DSP(InPlaceMixerTestDSP, akInPlaceMixerTestDSPCode)

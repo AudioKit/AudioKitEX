@@ -12,5 +12,6 @@ extern const char *const akFramesToPullTestDSPCode;
 
 extern const char *const akShortPullTestDSPCode;
 extern const char *const akNoInputTestDSPCode;
+extern const char *const akInPlaceMixerTestDSPCode;
 
 CF_EXTERN_C_END

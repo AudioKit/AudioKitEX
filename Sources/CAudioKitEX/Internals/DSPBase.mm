@@ -105,13 +105,8 @@ void DSPBase::pullInput(AURenderPullInputBlock __unsafe_unretained pullInputBloc
         input->mNumberBuffers = static_cast<UInt32>(allocated.size());
         for (UInt32 ch = 0; ch < input->mNumberBuffers; ++ch) {
             auto& buffer = input->mBuffers[ch];
-            buffer = allocated[ch];
+            buffer = inPlace ? outputBufferList->mBuffers[ch] : allocated[ch];
             buffer.mDataByteSize = byteSize;
-            if (inPlace) {
-                auto& output = outputBufferList->mBuffers[ch];
-                if (!output.mData) output = buffer;
-                buffer.mData = output.mData;
-            }
         }
     };
 
@@ -141,21 +136,34 @@ AUInternalRenderBlock DSPBase::internalRenderBlock()
 
         pulledFrameCount = 0;
         if (frameCount > maximumFramesToRender) return kAudioUnitErr_TooManyFramesToProcess;
+        if (!outputStorage) return kAudioUnitErr_Uninitialized;
+        if (outputData->mNumberBuffers != static_cast<UInt32>(channelCount)) return kAudioUnitErr_FormatNotSupported;
+        for (size_t i = 0; i < inputBufferLists.size(); ++i) {
+            if (!inputBufferLists[i]) return kAudioUnitErr_Uninitialized;
+            if (allocatedInputBuffers[i].size() != outputData->mNumberBuffers) return kAudioUnitErr_FormatNotSupported;
+        }
 
+        const bool bypass = !isStarted.load();
         outputBufferList = outputData;
-        const auto requested = framesToPull(frameCount);
+        for (size_t channel = 0; channel < outputData->mNumberBuffers; ++channel) {
+            auto& output = outputData->mBuffers[channel];
+            if (!output.mData) {
+                output.mData = outputStorage.get() + channel * maximumFramesToRender;
+                output.mNumberChannels = 1;
+                output.mDataByteSize = frameCount * sizeof(float);
+            }
+        }
+
+        const auto requested = bypass ? frameCount : framesToPull(frameCount);
         assert(!(bCanProcessInPlace && requested != frameCount) && "In-place processing requires equal frame counts");
 
         const auto inputFrameCount = bCanProcessInPlace ? frameCount : std::min(requested, maximumFramesToRender);
         for (size_t i = 0; i < inputBufferLists.size(); ++i) {
-            if (!inputBufferLists[i]) return kAudioUnitErr_Uninitialized;
-            if (bCanProcessInPlace && inputBufferLists.size() == 1 &&
-                allocatedInputBuffers[i].size() != outputData->mNumberBuffers) return kAudioUnitErr_FormatNotSupported;
             pullInput(pullInputBlock, timestamp, inputFrameCount, i);
         }
         if (pullInputBlock && !inputBufferLists.empty()) pulledFrameCount = inputFrameCount;
 
-        processWithEvents(timestamp, frameCount, realtimeEventListHead);
+        processWithEvents(timestamp, frameCount, realtimeEventListHead, bypass);
         
         return noErr;
     };
@@ -193,17 +201,29 @@ void DSPBase::init(int channelCount, double sampleRate)
 {
     this->channelCount = channelCount;
     this->sampleRate = sampleRate;
+    outputStorage = std::make_unique<float[]>(size_t(channelCount) * maximumFramesToRender);
+    if (bCanProcessInPlace && inputBufferLists.size() == 1 &&
+        (!inputBufferLists[0] || inputBufferLists[0] == inPlaceInput.get())) {
+        const auto bytes = offsetof(AudioBufferList, mBuffers) + channelCount * sizeof(AudioBuffer);
+        inPlaceInput.reset(static_cast<AudioBufferList *>(std::calloc(1, bytes)));
+        if (inPlaceInput) inPlaceInput->mNumberBuffers = channelCount;
+        setBuffer(inPlaceInput.get(), 0);
+    }
     isInitialized = true;
 }
 
 void DSPBase::deinit()
 {
     isInitialized = false;
+    outputStorage.reset();
+    inPlaceInput.reset();
+    std::fill(inputBufferLists.begin(), inputBufferLists.end(), nullptr);
+    allocatedInputBuffers.clear();
 }
 DSPBase::~DSPBase() {}
 
 void DSPBase::processWithEvents(AudioTimeStamp const *timestamp, AUAudioFrameCount frameCount,
-                                  AURenderEvent const *events)
+                                AURenderEvent const *events, bool bypass)
 {
     now = timestamp->mSampleTime;
 
@@ -223,7 +243,7 @@ void DSPBase::processWithEvents(AudioTimeStamp const *timestamp, AUAudioFrameCou
         // If there are no more events, we can process the entire remaining segment and exit.
         if (event == nullptr) {
             AUAudioFrameCount const bufferOffset = frameCount - framesRemaining;
-            processOrBypass(framesRemaining, bufferOffset);
+            processOrBypass(framesRemaining, bufferOffset, bypass);
             break;
         }
 
@@ -235,7 +255,7 @@ void DSPBase::processWithEvents(AudioTimeStamp const *timestamp, AUAudioFrameCou
         // Compute everything before the next event.
         if (framesThisSegment > 0) {
             AUAudioFrameCount const bufferOffset = frameCount - framesRemaining;
-            processOrBypass(framesThisSegment, bufferOffset);
+            processOrBypass(framesThisSegment, bufferOffset, bypass);
 
             // Advance frames.
             framesRemaining -= framesThisSegment;
@@ -246,27 +266,23 @@ void DSPBase::processWithEvents(AudioTimeStamp const *timestamp, AUAudioFrameCou
     }
 }
 
-void DSPBase::processOrBypass(AUAudioFrameCount frameCount, AUAudioFrameCount bufferOffset) {
-
-    if (isStarted) {
+void DSPBase::processOrBypass(AUAudioFrameCount frameCount, AUAudioFrameCount bufferOffset, bool bypass) {
+    if (!bypass) {
         process(FrameRange{bufferOffset, frameCount});
-    } else {
-
-        // Advance all ramps.
-        stepRampsBy(frameCount);
-
-        const auto available = pulledFrameCount > bufferOffset ? pulledFrameCount - bufferOffset : 0;
-        const auto copyCount = std::min(frameCount, available);
-        for (int channel = 0; channel < channelCount; ++channel) {
-            auto output = static_cast<float *>(outputBufferList->mBuffers[channel].mData) + bufferOffset;
-            if (copyCount) {
-                auto input = static_cast<const float *>(inputBufferLists[0]->mBuffers[channel].mData) + bufferOffset;
-                if (input != output) std::copy_n(input, copyCount, output);
-            }
-            std::fill(output + copyCount, output + frameCount, 0.0f);
-        }
+        return;
     }
 
+    stepRampsBy(frameCount);
+    if (!pulledFrameCount) {
+        zeroOutput(frameCount, bufferOffset);
+        return;
+    }
+
+    for (int channel = 0; channel < channelCount; ++channel) {
+        auto input = static_cast<const float *>(inputBufferLists[0]->mBuffers[channel].mData) + bufferOffset;
+        auto output = static_cast<float *>(outputBufferList->mBuffers[channel].mData) + bufferOffset;
+        if (input != output) std::copy_n(input, frameCount, output);
+    }
 }
 
 /** From Apple Example code */

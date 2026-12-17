@@ -23,21 +23,26 @@ open class AudioKitAU: AUAudioUnit {
     
     /// Allocate the render resources
     override public func allocateRenderResources() throws {
-        try super.allocateRenderResources()
-        
-        for (index, bus) in inputBusArray.enumerated() {
+        guard let outputFormat = outputBusArray.first?.format,
+              outputFormat.isStandard,
+              inputBusArray.allSatisfy({ $0.format.isStandard && $0.format.channelCount == outputFormat.channelCount })
+        else {
+            throw NSError(domain: NSOSStatusErrorDomain, code: Int(kAudioUnitErr_FormatNotSupported))
+        }
+        let inPlace = canProcessInPlace && inputBusArray.count == 1
+        let buffers = try (inPlace ? [] : inputBusArray).map { bus in
             guard let buffer = AVAudioPCMBuffer(pcmFormat: bus.format, frameCapacity: maximumFramesToRender) else {
-                super.deallocateRenderResources()
-                internalBuffers = []
                 throw NSError(domain: NSOSStatusErrorDomain, code: Int(kAudioUnitErr_FailedInitialization))
             }
+            return buffer
+        }
+
+        try super.allocateRenderResources()
+        internalBuffers = buffers
+        for (index, buffer) in buffers.enumerated() {
             setBufferDSP(dsp, buffer.mutableAudioBufferList, index)
-            internalBuffers.append(buffer)
         }
-        
-        if let outputFormat = outputBusArray.first?.format {
-            allocateRenderResourcesDSP(dsp, outputFormat.channelCount, outputFormat.sampleRate, maximumFramesToRender)
-        }
+        allocateRenderResourcesDSP(dsp, outputFormat.channelCount, outputFormat.sampleRate, maximumFramesToRender)
     }
     
     /// Delllocate Render Resources

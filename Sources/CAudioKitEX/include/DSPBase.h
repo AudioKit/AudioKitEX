@@ -42,6 +42,8 @@ CF_EXTERN_C_END
 #ifdef __cplusplus
 
 #include <atomic>
+#include <cstdlib>
+#include <memory>
 #import <vector>
 
 struct FrameRange {
@@ -84,6 +86,8 @@ struct DSPBase {
 private:
 
     std::vector<std::vector<AudioBuffer>> allocatedInputBuffers;
+    std::unique_ptr<float[]> outputStorage;
+    std::unique_ptr<AudioBufferList, decltype(&std::free)> inPlaceInput{nullptr, std::free};
     
 protected:
 
@@ -153,6 +157,7 @@ public:
     AUAudioFrameCount getMaximumFramesToRender() const { return maximumFramesToRender; }
     size_t getInputBusCount() const { return inputBufferLists.size(); }
 
+    /// Active processing only. Bypass pulls the full output count for the entire callback.
     virtual AUAudioFrameCount framesToPull(AUAudioFrameCount requestedOutputFrameCount) { return requestedOutputFrameCount; };
 
     /// Render function.
@@ -243,9 +248,9 @@ private:
      */
     void processWithEvents(AudioTimeStamp const *timestamp,
                            AUAudioFrameCount frameCount,
-                           AURenderEvent const *events);
+                           AURenderEvent const *events, bool bypass);
 
-    void processOrBypass(AUAudioFrameCount frameCount, AUAudioFrameCount bufferOffset);
+    void processOrBypass(AUAudioFrameCount frameCount, AUAudioFrameCount bufferOffset, bool bypass);
     
     void handleOneEvent(AURenderEvent const *event);
     
